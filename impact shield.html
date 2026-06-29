@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Impact Shield - Data Breach Impact Simulator</title>
+    <style>
+        body{
+            font-family: Arial, sans-serif;
+            background:#0f172a;
+            color:white;
+            text-align:center;
+            padding:40px;
+        }
+
+        .box{
+            background:#1e293b;
+            padding:30px;
+            width:60%;
+            margin:auto;
+            border-radius:15px;
+        }
+
+        input,button{
+            padding:10px;
+            margin:10px;
+            width:80%;
+            border-radius:8px;
+            border:none;
+        }
+
+        button{
+            background:#3b82f6;
+            color:white;
+            cursor:pointer;
+        }
+
+        #result{
+            margin-top:20px;
+            font-size:20px;
+            font-weight:bold;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="box">
+        <h1>🛡 Impact Shield</h1>
+        <h3>Data Breach Impact Simulator</h3>
+
+        <input type="number" id="records"
+        placeholder="Enter Number of Records Lost">
+
+        <button onclick="calculateImpact()">
+            Calculate Impact
+        </button>
+
+        <div id="result"></div>
+    </div>
+
+<script>
+
+ calculateImpact(){
+
+ records =
+document.getElementById("records").value;
+
+ cost = records * 150;
+
+document.getElementById("result").innerHTML =
+"Estimated Financial Loss: ₹" + cost;
+
+}
+
+</script>
+
+</body>
+</html>
+
+<label>Data Type:</label>
+<select id="dataType">
+    <option value="email">Email Addresses</option>
+    <option value="password">Passwords</option>
+    <option value="creditcard">Credit Card Details</option>
+    <option value="medical">Medical Records</option>
+</select>
+<select id="industry">
+  <option>Banking</option>
+  <option>Healthcare</option>
+  <option>Education</option>
+  <option>E-Commerce</option>
+</select>
+<div id="result">
+  <h3>Impact Analysis Report</h3>
+  <p>Risk Score: 0</p>
+  <p>Risk Level: Low</p>
+  <p>Estimated Loss: ₹0</p>
+  <p>Recovery Time: 0 Days</p>
+</div>
+<select id="security">
+  <option>Low</option>
+  <option>Medium</option>
+  <option>High</option>
+</select>
+<script>
+function calculateImpact() {
+    let records = Number(document.getElementById("records").value);
+
+    let score = 0;
+
+    if(records > 10000){
+        score = 80;
+    } else {
+        score = 40;
+    }
+
+    document.getElementById("result").innerHTML = `
+        <h2>Impact Analysis Report</h2>
+        <p>Risk Score: ${score}/100</p>
+    `;
+}
+</script>
+<h3>Recommendations</h3>
+<ul>
+<li>Enable MFA</li>
+<li>Encrypt Sensitive Data</li>
+<li>Perform Security Audit</li>
+</ul>
+<button onclick="calculateImpact()">
+    Calculate Impact
+</button>
+<input type="text" id="company"
+placeholder="Enter Company Name">
+
+🟢 Low Risk
+🟡 Medium Risk
+🔴 High Risk
+Recent Data Breaches
+
+Yahoo - 3 Billion Accounts
+Equifax - 147 Million Records
+Marriott - 500 Million Guests
+<button>Download PDF Report</button>
+<canvas id="impactChart"></canvas>
+<div id="riskBadge">🟢 Low Risk</div>
+<input type="text" id="company" placeholder="Company Name">
+<!-- Chart.js CDN -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<div class="chart-container">
+    <h2>Cyber Risk Dashboard</h2>
+    <canvas id="impactChart"></canvas>
+</div>
+
+<style>
+.chart-container{
+    width:80%;
+    margin:30px auto;
+    background:#1a2332;
+    padding:20px;
+    border-radius:15px;
+}
+
+.chart-container h2{
+    color:white;
+    text-align:center;
+    margin-bottom:20px;
+}
+</style>
+
+<script>
+const ctx = document.getElementById('impactChart').getContext('2d');
+
+let impactChart = new Chart(ctx, {
+    type: 'bar',
+    data: {
+        labels: ['Risk Score', 'Loss (₹ Thousands)', 'Recovery Days'],
+        datasets: [{
+            label: 'Impact Analysis',
+            data: [0, 0, 0]
+        }]
+    },
+    options: {
+        responsive: true
+    }
+});
+
+function updateChart(score, loss, days){
+    impactChart.data.datasets[0].data = [
+        score,
+        loss/1000,
+        days
+    ];
+    impactChart.update();
+}
+</script>
+updateChart(score, loss, recoveryTime);
+let score = 80;
+let loss = 2500000;
+let recoveryTime = 90;
+
+updateChart(score, loss, recoveryTime);
+function calculateImpact() {
+
+let score = 80;
+let loss = 2500000;
+let recoveryTime = 90;
+
+document.getElementById("riskScore").innerHTML = score;
+document.getElementById("loss").innerHTML = "₹" + loss;
+document.getElementById("recovery").innerHTML = recoveryTime + " Days";
+
+updateChart(score, loss, recoveryTime);
+
+}
+Records Lost: 50000
+Data Type: Banking
+Industry: Banking
+Risk Score: 80
+Loss: ₹2500000
+Recovery: 90 Days
+<h3>Breach Comparison</h3>
+<p>Your breach is 34% of the Equifax breach.</p>
+<h2>Why Impact Shield?</h2>
+<p>
+Many organizations underestimate the consequences of data breaches.
+Impact Shield helps estimate financial loss, recovery time and risk level before a real incident occurs.
+</p>
+Cyber Readiness: 78%
+Your breach is 34% of the Equifax breach size.
+<footer>
+Impact Shield © 2026
+Developed for Cybersecurity Awareness and Risk Assessment
+</footer>
